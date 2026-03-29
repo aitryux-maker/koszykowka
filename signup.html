@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zapisz si&#281; &mdash; Next Level Basketball Camp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --brand-primary: #E8961E;
+      --brand-primary-light: #F5B731;
+      --brand-primary-dark: #C47A12;
+      --bg-dark: #0A0A0A;
+      --bg-surface: #111111;
+      --bg-elevated: #1A1A1A;
+      --text-primary: #F0EDE8;
+      --text-secondary: rgba(240, 237, 232, 0.65);
+      --text-muted: rgba(240, 237, 232, 0.35);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --border: rgba(240, 237, 232, 0.08);
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    .signup-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    /* Header */
+    .signup-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .signup-logo {
+      width: 180px;
+      height: auto;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .signup-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 6vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .signup-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    /* Form */
+    .signup-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 0.85em 1em;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(232, 150, 30, 0.12);
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='rgba(240,237,232,0.35)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1em center;
+      padding-right: 2.5em;
+      cursor: pointer;
+    }
+
+    .form-select option {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    /* Submit */
+    .signup-submit {
+      width: 100%;
+      padding: 1em;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bg-dark);
+      background: var(--brand-primary);
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      box-shadow:
+        0 4px 16px rgba(232, 150, 30, 0.25),
+        0 2px 6px rgba(232, 150, 30, 0.15);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    }
+
+    .signup-submit:hover {
+      filter: brightness(1.1);
+      transform: scale(1.02);
+    }
+
+    .signup-submit:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 4px;
+    }
+
+    .signup-submit:active {
+      transform: scale(0.98);
+      filter: brightness(0.95);
+    }
+
+    /* Back link */
+    .signup-back {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      transition: color 0.3s ease;
+    }
+
+    .signup-back:hover {
+      color: var(--brand-primary);
+    }
+
+    .signup-back:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 3px;
+    }
+
+    .signup-back:active {
+      color: var(--brand-primary-dark);
+    }
+
+    /* Divider */
+    .signup-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--brand-primary);
+      opacity: 0.4;
+      border: none;
+    }
+
+    /* Success state */
+    .signup-success {
+      display: none;
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .signup-success.visible {
+      display: flex;
+    }
+
+    .signup-form.hidden {
+      display: none;
+    }
+
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .success-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 320px;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .signup-logo {
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+
+    <a href="index.html" class="signup-back">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Powr&#243;t
+    </a>
+
+    <div class="signup-header">
+      <img src="brand_assets/Logotype_NextLevelBasketballCamp_SHORT_Vertical_W.png" alt="NLBC" class="signup-logo">
+      <hr class="signup-divider">
+      <h1 class="signup-title">Zapisz si&#281;</h1>
+      <p class="signup-subtitle">Wype&#322;nij formularz, a my skontaktujemy si&#281; z Tob&#261;.</p>
+    </div>
+
+    <form class="signup-form" id="signupForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="name">Imi&#281; i nazwisko</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="Jan Kowalski" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="age">Wiek</label>
+          <input class="form-input" type="number" id="age" name="age" placeholder="14" min="6" max="99" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="phone">Telefon</label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="+48 500 000 000" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">E-mail</label>
+        <input class="form-input" type="email" id="email" name="email" placeholder="jan@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="camp">Wybierz camp</label>
+        <select class="form-select" id="camp" name="camp" required>
+          <option value="" disabled selected>Wybierz termin...</option>
+          <option value="camp-summer-1">Camp letni I &mdash; Lipiec 2026</option>
+          <option value="camp-summer-2">Camp letni II &mdash; Sierpie&#324; 2026</option>
+          <option value="camp-autumn">Camp jesienny &mdash; Pa&#378;dziernik 2026</option>
+          <option value="camp-winter">Camp zimowy &mdash; Stycze&#324; 2027</option>
+        </select>
+      </div>
+
+      <button type="submit" class="signup-submit">Wy&#347;lij zg&#322;oszenie</button>
+    </form>
+
+    <div class="signup-success" id="signupSuccess">
+      <div class="success-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 class="success-title">Dzi&#281;kujemy!</h2>
+      <p class="success-text">Twoje zg&#322;oszenie zosta&#322;o wys&#322;ane. Skontaktujemy si&#281; z Tob&#261; wkr&#243;tce.</p>
+      <a href="index.html" class="signup-back" style="margin-top: 0.5rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Wr&#243;&#263; na stron&#281; g&#322;&#243;wn&#261;
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const form = this;
+      const inputs = form.querySelectorAll('.form-input, .form-select');
+      let valid = true;
+
+      inputs.forEach(function(input) {
+        if (!input.value.trim()) {
+          valid = false;
+          input.style.borderColor = '#c0392b';
+        } else {
+          input.style.borderColor = '';
+        }
+      });
+
+      if (!valid) return;
+
+      form.classList.add('hidden');
+      document.getElementById('signupSuccess').classList.add('visible');
+    });
+  </script>
+
+</body>
+</html>

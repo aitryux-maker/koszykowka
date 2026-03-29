@@ -1,0 +1,10 @@
+node_modules/
+temporary screenshots/
+pileczka.mp4
+serve.mjs
+screenshot.mjs
+screenshot-scroll.mjs
+package.json
+package-lock.json
+CLAUDE.md
+.claude/

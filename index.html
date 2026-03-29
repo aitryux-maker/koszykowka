@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Level Basketball Camp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-brand">
+      <img src="brand_assets/Logotype_NextLevelBasketballCamp_SHORT_Vertical_W.png" alt="NLBC" class="loader-logo">
+    </div>
+    <div class="loader-progress">
+      <div id="loader-bar"></div>
+    </div>
+    <div id="loader-percent">0%</div>
+  </div>
+
+  <!-- Grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Fixed header -->
+  <header class="site-header" id="siteHeader">
+    <nav>
+      <img src="brand_assets/Logotype_NextLevelBasketballCamp_FULL_W.png" alt="Next Level Basketball Camp" class="nav-logo" id="navLogo">
+      <div class="nav-links">
+        <a href="signup.html" class="nav-cta">Zapisz si&#281;</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero (100vh standalone) -->
+  <section class="hero-standalone" id="hero">
+    <div class="hero-content">
+      <img src="brand_assets/Logotype_NextLevelBasketballCamp_FULL_W.png" alt="Next Level Basketball Camp" class="hero-logo" id="heroLogo">
+      <h1 class="hero-heading" id="heroHeading">
+        <span>WEJD&#377;</span>
+        <span>NA</span>
+        <span>KOLEJNY</span>
+        <span>POZIOM</span>
+      </h1>
+      <p class="hero-tagline">Elite Basketball Skills Development</p>
+    </div>
+    <div class="scroll-indicator" id="scrollIndicator">
+      <span>Przewi&#324;</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Canvas -->
+  <div class="canvas-wrap" id="canvasWrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Dark overlay -->
+  <div id="dark-overlay"></div>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap" id="marqueeWrap" data-scroll-speed="-25">
+    <div class="marquee-text">
+      SKILLS &nbsp;&middot;&nbsp; DRILLS &nbsp;&middot;&nbsp; GAME IQ &nbsp;&middot;&nbsp; MINDSET &nbsp;&middot;&nbsp;
+      SKILLS &nbsp;&middot;&nbsp; DRILLS &nbsp;&middot;&nbsp; GAME IQ &nbsp;&middot;&nbsp; MINDSET &nbsp;&middot;&nbsp;
+      SKILLS &nbsp;&middot;&nbsp; DRILLS &nbsp;&middot;&nbsp; GAME IQ &nbsp;&middot;&nbsp; MINDSET &nbsp;&middot;&nbsp;
+    </div>
+  </div>
+
+  <!-- Scroll container -->
+  <div id="scroll-container">
+
+    <!-- Section 1: Philosophy -->
+    <section class="scroll-section section-content align-left"
+             data-enter="12" data-leave="28" data-animation="slide-left">
+      <div class="section-inner">
+        <span class="section-label">001 / Filozofia</span>
+        <h2 class="section-heading">Trening, kt&oacute;ry<br>zmienia graczy</h2>
+        <p class="section-body">Next Level Basketball Camp to nie zwyk&#322;y ob&oacute;z. To intensywny program szkoleniowy zaprojektowany dla zawodnik&oacute;w, kt&oacute;rzy chc&#261; przebi&#263; swoje limity. &#321;&#261;czymy nowoczesne metody treningowe z indywidualnym podej&#347;ciem do ka&#380;dego gracza.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Programs -->
+    <section class="scroll-section section-content align-right"
+             data-enter="25" data-leave="40" data-animation="clip-reveal">
+      <div class="section-inner">
+        <span class="section-label">002 / Programy</span>
+        <h2 class="section-heading">Kompleksowy<br>rozw&oacute;j</h2>
+        <div class="program-list">
+          <div class="program-item section-body">
+            <span class="program-title">Technika</span>
+            <p>Drybling, podania, rzuty &mdash; opanuj fundamenty na najwy&#380;szym poziomie.</p>
+          </div>
+          <div class="program-item section-body">
+            <span class="program-title">Taktyka</span>
+            <p>Gra zespo&#322;owa, schematy ofensywne i defensywne pod okiem profesjonalist&oacute;w.</p>
+          </div>
+          <div class="program-item section-body">
+            <span class="program-title">Mentalno&#347;&#263;</span>
+            <p>Budowanie pewno&#347;ci siebie, odporno&#347;ci psychicznej i nastawienia zwyci&#281;zcy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Stats -->
+    <section class="scroll-section section-stats"
+             data-enter="46" data-leave="60" data-animation="stagger-up">
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-number" data-value="8" data-decimals="0">0</span>
+          <span class="stat-suffix">+ lat</span>
+          <span class="stat-label">do&#347;wiadczenia</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-value="2000" data-decimals="0">0</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-label">przeszkolonych zawodnik&oacute;w</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-value="95" data-decimals="0">0</span>
+          <span class="stat-suffix">%</span>
+          <span class="stat-label">poleca znajomym</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" data-value="12" data-decimals="0">0</span>
+          <span class="stat-suffix"></span>
+          <span class="stat-label">trener&oacute;w kadry</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Coaches -->
+    <section class="scroll-section section-content align-left"
+             data-enter="58" data-leave="73" data-animation="rotate-in">
+      <div class="section-inner">
+        <span class="section-label">004 / Kadra</span>
+        <h2 class="section-heading">Trenuj<br>z najlepszymi</h2>
+        <p class="section-body">Nasz zesp&oacute;&#322; trenerski to byli zawodnicy ekstraklasy, trenerzy kadry narodowej i specjali&#347;ci od przygotowania fizycznego. Ka&#380;dy z nich wnosi unikalne do&#347;wiadczenie i pasj&#281; do rozwoju m&#322;odych talent&oacute;w.</p>
+      </div>
+    </section>
+
+    <!-- Section 5: CTA -->
+    <section class="scroll-section section-content section-cta"
+             data-enter="80" data-leave="100" data-animation="scale-up"
+             data-persist="true" id="cta">
+      <div class="section-inner cta-inner">
+        <span class="section-label">005 / Do&#322;&#261;cz</span>
+        <h2 class="section-heading cta-heading">Gotowy na<br>kolejny poziom?</h2>
+        <p class="section-body">Do&#322;&#261;cz do grona zawodnik&oacute;w, kt&oacute;rzy wybrali Next Level. Zapisz si&#281; na najbli&#380;szy camp.</p>
+        <a href="signup.html" class="cta-button">Zapisz si&#281; na camp</a>
+        <div class="cta-contact">
+          <a href="mailto:kontakt@nextlevelbasketball.pl" class="contact-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+            kontakt@nextlevelbasketball.pl
+          </a>
+          <a href="tel:+48501450974" class="contact-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            +48 501 450 974
+          </a>
+          <a href="https://www.instagram.com/nextlevelbballcamp/" target="_blank" rel="noopener" class="contact-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @nextlevelbballcamp
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- CDN Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
