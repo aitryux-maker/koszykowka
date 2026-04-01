@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria — Next Level Basketball Camp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-primary: #E8961E;
+      --brand-primary-light: #F5B731;
+      --brand-primary-dark: #C47A12;
+      --bg-dark: #0A0A0A;
+      --bg-dark-mid: #111111;
+      --text-primary: #F0EDE8;
+      --text-secondary: rgba(240, 237, 232, 0.65);
+      --text-muted: rgba(240, 237, 232, 0.35);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 3rem;
+      --space-xl: 5rem;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: var(--space-md) var(--space-lg);
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .site-header nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .nav-logo {
+      height: 50px;
+      width: auto;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .nav-link {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--brand-primary);
+    }
+
+    .nav-link:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 3px;
+    }
+
+    .nav-link.active {
+      color: var(--brand-primary);
+    }
+
+    .nav-cta {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bg-dark);
+      background: var(--brand-primary);
+      padding: 0.6em 1.6em;
+      border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.04);
+      opacity: 0.92;
+    }
+
+    .nav-cta:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 3px;
+    }
+
+    /* Page content */
+    .gallery-page {
+      padding-top: 120px;
+      padding-bottom: var(--space-xl);
+      min-height: 100vh;
+    }
+
+    .gallery-header {
+      text-align: center;
+      padding: 0 var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .gallery-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      opacity: 0.85;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .gallery-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .gallery-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+      color: var(--text-secondary);
+      margin-top: var(--space-sm);
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 6px;
+      padding: 0 var(--space-md);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      background: var(--bg-dark-mid);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.4) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 2px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 16px 80px rgba(0, 0, 0, 0.6);
+      transform: scale(0.92);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox.active img {
+      transform: scale(1);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 8px;
+      opacity: 0.6;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .lightbox-close:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 3px;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(232, 150, 30, 0.15);
+      border: 1px solid rgba(232, 150, 30, 0.3);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+    }
+
+    .lightbox-nav:hover {
+      opacity: 1;
+      background: rgba(232, 150, 30, 0.3);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .lightbox-nav:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 3px;
+    }
+
+    .lightbox-prev {
+      left: var(--space-md);
+    }
+
+    .lightbox-next {
+      right: var(--space-md);
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: var(--space-md);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    .gallery-footer {
+      text-align: center;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+
+    .gallery-footer .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-footer .back-link:hover {
+      opacity: 0.75;
+    }
+
+    .gallery-footer .back-link:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 3px;
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: var(--space-sm) var(--space-md);
+      }
+
+      .nav-logo {
+        height: 40px;
+      }
+
+      .nav-link {
+        display: none;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 4px;
+        padding: 0 var(--space-xs);
+      }
+
+      .gallery-page {
+        padding-top: 90px;
+      }
+
+      .lightbox-nav {
+        width: 40px;
+        height: 40px;
+      }
+
+      .lightbox-prev {
+        left: var(--space-xs);
+      }
+
+      .lightbox-next {
+        right: var(--space-xs);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav>
+      <a href="index.html">
+        <img src="brand_assets/Logotype_NextLevelBasketballCamp_FULL_W.png" alt="Next Level Basketball Camp" class="nav-logo">
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Strona g&#322;&#243;wna</a>
+        <a href="galeria.html" class="nav-link active">Galeria</a>
+        <a href="signup.html" class="nav-cta">Zapisz si&#281;</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="gallery-page">
+    <div class="gallery-header">
+      <span class="gallery-label">Next Level Basketball Camp</span>
+      <h1 class="gallery-title">Galeria</h1>
+      <p class="gallery-subtitle">Zobacz atmosfer&#281; naszych camp&oacute;w i trening&oacute;w. Tak wygl&#261;da praca na kolejnym poziomie.</p>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" tabindex="0" data-index="0"><img src="dodzdj/01.JPG" alt="NLBC Camp 1" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="1"><img src="dodzdj/02.JPG" alt="NLBC Camp 2" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="2"><img src="dodzdj/03.JPG" alt="NLBC Camp 3" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="3"><img src="dodzdj/04.JPG" alt="NLBC Camp 4" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="4"><img src="dodzdj/05.JPG" alt="NLBC Camp 5" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="5"><img src="dodzdj/06.JPG" alt="NLBC Camp 6" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="6"><img src="dodzdj/07.JPG" alt="NLBC Camp 7" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="7"><img src="dodzdj/08.JPG" alt="NLBC Camp 8" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="8"><img src="dodzdj/09.JPG" alt="NLBC Camp 9" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="9"><img src="dodzdj/10.JPG" alt="NLBC Camp 10" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="10"><img src="dodzdj/11.JPG" alt="NLBC Camp 11" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="11"><img src="dodzdj/12.JPG" alt="NLBC Camp 12" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="12"><img src="dodzdj/13.JPG" alt="NLBC Camp 13" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="13"><img src="dodzdj/14.JPG" alt="NLBC Camp 14" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="14"><img src="dodzdj/15.JPG" alt="NLBC Camp 15" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="15"><img src="dodzdj/16.JPG" alt="NLBC Camp 16" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="16"><img src="dodzdj/17.JPG" alt="NLBC Camp 17" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="17"><img src="dodzdj/18.JPG" alt="NLBC Camp 18" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="18"><img src="dodzdj/19.JPG" alt="NLBC Camp 19" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="19"><img src="dodzdj/20.JPG" alt="NLBC Camp 20" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="20"><img src="dodzdj/21.JPG" alt="NLBC Camp 21" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="21"><img src="dodzdj/22.JPG" alt="NLBC Camp 22" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="22"><img src="dodzdj/23.JPG" alt="NLBC Camp 23" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="23"><img src="dodzdj/24.JPG" alt="NLBC Camp 24" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="24"><img src="dodzdj/25.JPG" alt="NLBC Camp 25" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="25"><img src="dodzdj/26.JPG" alt="NLBC Camp 26" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="26"><img src="dodzdj/27.JPG" alt="NLBC Camp 27" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="27"><img src="dodzdj/28.JPG" alt="NLBC Camp 28" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="28"><img src="dodzdj/29.JPG" alt="NLBC Camp 29" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="29"><img src="dodzdj/30.JPG" alt="NLBC Camp 30" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="30"><img src="dodzdj/31.JPG" alt="NLBC Camp 31" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="31"><img src="dodzdj/32.JPG" alt="NLBC Camp 32" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="32"><img src="dodzdj/33.JPG" alt="NLBC Camp 33" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="33"><img src="dodzdj/34.JPG" alt="NLBC Camp 34" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="34"><img src="dodzdj/35.JPG" alt="NLBC Camp 35" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="35"><img src="dodzdj/36.JPG" alt="NLBC Camp 36" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="36"><img src="dodzdj/37.JPG" alt="NLBC Camp 37" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="37"><img src="dodzdj/38.JPG" alt="NLBC Camp 38" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="38"><img src="dodzdj/39.JPG" alt="NLBC Camp 39" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="39"><img src="dodzdj/40.JPG" alt="NLBC Camp 40" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="40"><img src="dodzdj/41.JPG" alt="NLBC Camp 41" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="41"><img src="dodzdj/42.JPG" alt="NLBC Camp 42" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="42"><img src="dodzdj/43.JPG" alt="NLBC Camp 43" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="43"><img src="dodzdj/44.JPG" alt="NLBC Camp 44" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="44"><img src="dodzdj/45.JPG" alt="NLBC Camp 45" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="45"><img src="dodzdj/46.JPG" alt="NLBC Camp 46" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="46"><img src="dodzdj/47.JPG" alt="NLBC Camp 47" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="47"><img src="dodzdj/48.JPG" alt="NLBC Camp 48" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="48"><img src="dodzdj/49.JPG" alt="NLBC Camp 49" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="49"><img src="dodzdj/50.JPG" alt="NLBC Camp 50" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="50"><img src="dodzdj/51.JPG" alt="NLBC Camp 51" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="51"><img src="dodzdj/52.JPG" alt="NLBC Camp 52" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="52"><img src="dodzdj/53.JPG" alt="NLBC Camp 53" loading="lazy"></div>
+      <div class="gallery-item" tabindex="0" data-index="53"><img src="dodzdj/54.JPG" alt="NLBC Camp 54" loading="lazy"></div>
+    </div>
+
+    <div class="gallery-footer">
+      <a href="index.html" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Powr&#243;t na stron&#281; g&#322;&#243;wn&#261;
+      </a>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Zamknij">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Poprzednie">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="Powi&#281;kszone zdj&#281;cie">
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Nast&#281;pne">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const items = document.querySelectorAll(".gallery-item");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxClose = document.getElementById("lightboxClose");
+      const lightboxPrev = document.getElementById("lightboxPrev");
+      const lightboxNext = document.getElementById("lightboxNext");
+      const lightboxCounter = document.getElementById("lightboxCounter");
+      const total = items.length;
+      let current = 0;
+
+      function openLightbox(index) {
+        current = index;
+        updateLightbox();
+        lightbox.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      function updateLightbox() {
+        const src = items[current].querySelector("img").src;
+        lightboxImg.src = src;
+        lightboxCounter.textContent = (current + 1) + " / " + total;
+      }
+
+      function navigate(dir) {
+        current = (current + dir + total) % total;
+        updateLightbox();
+      }
+
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          openLightbox(parseInt(item.dataset.index));
+        });
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") openLightbox(parseInt(item.dataset.index));
+        });
+      });
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxPrev.addEventListener("click", () => navigate(-1));
+      lightboxNext.addEventListener("click", () => navigate(1));
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") navigate(-1);
+        if (e.key === "ArrowRight") navigate(1);
+      });
+    })();
+  </script>
+</body>
+</html>

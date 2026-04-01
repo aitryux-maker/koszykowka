@@ -158,9 +158,10 @@
   /* ---------- LENIS SMOOTH SCROLL ---------- */
   function initLenis() {
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.6,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      lerp: 0.08,
     });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -174,7 +175,7 @@
       trigger: scrollContainer,
       start: "top top",
       end: "bottom bottom",
-      scrub: true,
+      scrub: 0.5,
       onUpdate: (self) => {
         const p = self.progress;
 
@@ -205,7 +206,7 @@
       trigger: scrollContainer,
       start: "top top",
       end: "bottom bottom",
-      scrub: true,
+      scrub: 0.6,
       onUpdate: (self) => {
         const accelerated = Math.min(self.progress * FRAME_SPEED, 1);
         const index = Math.min(
@@ -220,14 +221,36 @@
     });
   }
 
+  /* ---------- MOBILE SECTION RANGES ---------- */
+  // Spread sections further apart on mobile to prevent overlap
+  const MOBILE_RANGES = {
+    "10":  { enter: 6,  leave: 16 },
+    "26":  { enter: 22, leave: 34 },
+    "38":  { enter: 33, leave: 44 },
+    "50":  { enter: 47, leave: 58 },
+    "65":  { enter: 61, leave: 74 },
+    "85":  { enter: 78, leave: 100 },
+  };
+
+  function getSectionRange(section) {
+    const isMobile = window.innerWidth <= 768;
+    let enter = parseFloat(section.dataset.enter);
+    let leave = parseFloat(section.dataset.leave);
+    if (isMobile && MOBILE_RANGES[String(Math.round(enter))]) {
+      const range = MOBILE_RANGES[String(Math.round(enter))];
+      enter = range.enter;
+      leave = range.leave;
+    }
+    return { enter: enter / 100, leave: leave / 100 };
+  }
+
   /* ---------- SECTION ANIMATION SYSTEM ---------- */
   function initSections() {
     const sections = document.querySelectorAll(".scroll-section");
     const containerHeight = scrollContainer.offsetHeight;
 
     sections.forEach((section) => {
-      const enter = parseFloat(section.dataset.enter) / 100;
-      const leave = parseFloat(section.dataset.leave) / 100;
+      const { enter, leave } = getSectionRange(section);
       const type = section.dataset.animation;
       const persist = section.dataset.persist === "true";
 
@@ -247,62 +270,64 @@
       switch (type) {
         case "slide-left":
           tl.from(children, {
-            x: -80,
+            x: -60,
             opacity: 0,
-            stagger: 0.14,
-            duration: 0.9,
-            ease: "power3.out",
+            stagger: 0.12,
+            duration: 1.1,
+            ease: "power2.out",
           });
           break;
         case "clip-reveal":
           tl.from(children, {
             clipPath: "inset(100% 0 0 0)",
             opacity: 0,
-            stagger: 0.08,
-            duration: 0.7,
-            ease: "power3.out",
+            stagger: 0.1,
+            duration: 0.9,
+            ease: "power2.out",
           });
           break;
         case "stagger-up":
           tl.from(children, {
-            y: 60,
-            opacity: 0,
-            stagger: 0.15,
-            duration: 0.8,
-            ease: "power3.out",
-          });
-          break;
-        case "rotate-in":
-          tl.from(children, {
-            y: 40,
-            rotation: 3,
-            opacity: 0,
-            stagger: 0.1,
-            duration: 0.9,
-            ease: "power3.out",
-          });
-          break;
-        case "scale-up":
-          tl.from(children, {
-            scale: 0.85,
+            y: 45,
             opacity: 0,
             stagger: 0.12,
             duration: 1.0,
             ease: "power2.out",
           });
           break;
+        case "rotate-in":
+          tl.from(children, {
+            y: 30,
+            rotation: 2,
+            opacity: 0,
+            stagger: 0.1,
+            duration: 1.1,
+            ease: "power2.out",
+          });
+          break;
+        case "scale-up":
+          tl.from(children, {
+            scale: 0.9,
+            opacity: 0,
+            stagger: 0.1,
+            duration: 1.2,
+            ease: "power2.out",
+          });
+          break;
         default:
           tl.from(children, {
-            y: 50,
+            y: 40,
             opacity: 0,
-            stagger: 0.12,
-            duration: 0.9,
-            ease: "power3.out",
+            stagger: 0.1,
+            duration: 1.0,
+            ease: "power2.out",
           });
       }
 
-      // Scroll-driven play/reverse
+      // Scroll-driven play/reverse with smooth fade
       let isPlaying = false;
+      const fadeRange = 0.04; // range over which opacity ramps 0→1 or 1→0
+
       ScrollTrigger.create({
         trigger: scrollContainer,
         start: "top top",
@@ -310,27 +335,38 @@
         scrub: false,
         onUpdate: (self) => {
           const p = self.progress;
-          const fadeIn = enter - 0.05;
-          const fadeOut = leave + 0.02;
+          const fadeInStart = enter - 0.05;
+          const fadeInEnd = fadeInStart + fadeRange;
+          const fadeOutStart = leave;
+          const fadeOutEnd = leave + fadeRange;
 
-          if (p >= fadeIn && p <= leave) {
-            // Show section
-            section.style.opacity = 1;
-            if (!isPlaying) {
-              tl.play();
-              isPlaying = true;
+          let opacity = 0;
+
+          if (p >= fadeInStart && p <= leave) {
+            // Gradual fade in
+            if (p < fadeInEnd) {
+              opacity = (p - fadeInStart) / fadeRange;
+            } else {
+              opacity = 1;
             }
-          } else if (p > fadeOut && !persist) {
-            // Hide section
-            section.style.opacity = 0;
-            tl.reverse();
-            isPlaying = false;
-          } else if (p < fadeIn) {
-            section.style.opacity = 0;
+          } else if (p > leave && p <= fadeOutEnd && !persist) {
+            // Gradual fade out
+            opacity = 1 - (p - fadeOutStart) / fadeRange;
+          } else if (p > leave && persist) {
+            opacity = 1;
+          }
+
+          opacity = Math.max(0, Math.min(1, opacity));
+          section.style.opacity = opacity;
+
+          // Trigger entrance animation when becoming visible
+          if (opacity > 0.1 && !isPlaying) {
+            tl.play();
+            isPlaying = true;
+          } else if (opacity <= 0 && isPlaying) {
             tl.reverse();
             isPlaying = false;
           }
-          // If persist, keep visible after leave
         },
       });
     });
@@ -344,7 +380,7 @@
 
       // Find parent section's enter range
       const parentSection = el.closest(".scroll-section");
-      const enter = parseFloat(parentSection.dataset.enter) / 100;
+      const { enter } = getSectionRange(parentSection);
 
       let hasAnimated = false;
 
@@ -386,7 +422,7 @@
         trigger: scrollContainer,
         start: "top top",
         end: "bottom bottom",
-        scrub: true,
+        scrub: 1,
       },
     });
 
@@ -413,16 +449,16 @@
 
   /* ---------- DARK OVERLAY ---------- */
   function initDarkOverlay() {
-    // Stats section: enter 46, leave 60 + coaches overlap
-    const enter = 0.44;
-    const leave = 0.58;
+    const isMobile = window.innerWidth <= 768;
+    const enter = isMobile ? 0.31 : 0.36;
+    const leave = isMobile ? 0.46 : 0.52;
     const fadeRange = 0.04;
 
     ScrollTrigger.create({
       trigger: scrollContainer,
       start: "top top",
       end: "bottom bottom",
-      scrub: true,
+      scrub: 0.8,
       onUpdate: (self) => {
         const p = self.progress;
         let opacity = 0;
@@ -437,6 +473,44 @@
 
         darkOverlay.style.opacity = opacity;
       },
+    });
+  }
+
+  /* ---------- NAV SCROLL LINKS ---------- */
+  function initNavLinks() {
+    document.querySelectorAll(".nav-link[data-scroll-to]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = parseFloat(link.dataset.scrollTo);
+        const scrollHeight = scrollContainer.offsetHeight;
+        const scrollY = scrollContainer.offsetTop + scrollHeight * target;
+        window.scrollTo({ top: scrollY, behavior: "smooth" });
+      });
+    });
+  }
+
+  /* ---------- VIDEO PLAYER ---------- */
+  function initVideo() {
+    const video = document.getElementById("promoVideo");
+    const overlay = document.getElementById("videoOverlay");
+    const playBtn = document.getElementById("videoPlayBtn");
+    const container = document.getElementById("videoContainer");
+    if (!video || !container) return;
+
+    function togglePlay() {
+      if (video.paused) {
+        video.play();
+        overlay.classList.add("hidden");
+      } else {
+        video.pause();
+        overlay.classList.remove("hidden");
+      }
+    }
+
+    container.addEventListener("click", togglePlay);
+
+    video.addEventListener("ended", () => {
+      overlay.classList.remove("hidden");
     });
   }
 
@@ -469,6 +543,8 @@
     initCounters();
     initMarquee();
     initDarkOverlay();
+    initVideo();
+    initNavLinks();
   }
 
   // Wait for DOM

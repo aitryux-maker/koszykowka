@@ -30,6 +30,11 @@
     <nav>
       <img src="brand_assets/Logotype_NextLevelBasketballCamp_FULL_W.png" alt="Next Level Basketball Camp" class="nav-logo" id="navLogo">
       <div class="nav-links">
+        <a href="#o-projekcie" class="nav-link" data-scroll-to="0.10">O projekcie</a>
+        <a href="#oferta" class="nav-link" data-scroll-to="0.26">Oferta</a>
+        <a href="#kadra" class="nav-link" data-scroll-to="0.50">Kadra</a>
+        <a href="#kontakt" class="nav-link" data-scroll-to="0.85">Kontakt</a>
+        <a href="galeria.html" class="nav-link">Galeria</a>
         <a href="signup.html" class="nav-cta">Zapisz si&#281;</a>
       </div>
     </nav>
@@ -77,17 +82,19 @@
 
     <!-- Section 1: Philosophy -->
     <section class="scroll-section section-content align-left"
-             data-enter="12" data-leave="28" data-animation="slide-left">
+             data-enter="10" data-leave="22" data-animation="slide-left">
       <div class="section-inner">
-        <span class="section-label">001 / Filozofia</span>
+        <span class="section-label">001 / O projekcie</span>
         <h2 class="section-heading">Trening, kt&oacute;ry<br>zmienia graczy</h2>
-        <p class="section-body">Next Level Basketball Camp to nie zwyk&#322;y ob&oacute;z. To intensywny program szkoleniowy zaprojektowany dla zawodnik&oacute;w, kt&oacute;rzy chc&#261; przebi&#263; swoje limity. &#321;&#261;czymy nowoczesne metody treningowe z indywidualnym podej&#347;ciem do ka&#380;dego gracza.</p>
+        <p class="section-body">&#346;rodowisko dla zawodnik&oacute;w, kt&oacute;rzy traktuj&#261; sw&oacute;j rozw&oacute;j powa&#380;nie i s&#261; gotowi trenowa&#263; na poziomie, kt&oacute;ry wymaga dyscypliny, koncentracji i pe&#322;nego zaanga&#380;owania.</p>
+        <p class="section-body">Wy&#380;sza intensywno&#347;&#263;. Wy&#380;sze wymagania. Wy&#380;szy poziom odpowiedzialno&#347;ci za w&#322;asny rozw&oacute;j.</p>
+        <p class="section-body">Trening oparty na jako&#347;ci wykonania, tempie podejmowania decyzji i prze&#322;o&#380;eniu na sytuacje meczowe. Ka&#380;da jednostka ma jasno okre&#347;lony cel, a rozw&oacute;j zawodnika jest procesem, kt&oacute;ry prowadzimy &#347;wiadomie i konsekwentnie.</p>
       </div>
     </section>
 
     <!-- Section 2: Programs -->
     <section class="scroll-section section-content align-right"
-             data-enter="25" data-leave="40" data-animation="clip-reveal">
+             data-enter="26" data-leave="38" data-animation="clip-reveal">
       <div class="section-inner">
         <span class="section-label">002 / Programy</span>
         <h2 class="section-heading">Kompleksowy<br>rozw&oacute;j</h2>
@@ -110,7 +117,7 @@
 
     <!-- Section 3: Stats -->
     <section class="scroll-section section-stats"
-             data-enter="46" data-leave="60" data-animation="stagger-up">
+             data-enter="38" data-leave="50" data-animation="stagger-up">
       <div class="stats-grid">
         <div class="stat">
           <span class="stat-number" data-value="8" data-decimals="0">0</span>
@@ -136,21 +143,53 @@
     </section>
 
     <!-- Section 4: Coaches -->
-    <section class="scroll-section section-content align-left"
-             data-enter="58" data-leave="73" data-animation="rotate-in">
-      <div class="section-inner">
-        <span class="section-label">004 / Kadra</span>
-        <h2 class="section-heading">Trenuj<br>z najlepszymi</h2>
-        <p class="section-body">Nasz zesp&oacute;&#322; trenerski to byli zawodnicy ekstraklasy, trenerzy kadry narodowej i specjali&#347;ci od przygotowania fizycznego. Ka&#380;dy z nich wnosi unikalne do&#347;wiadczenie i pasj&#281; do rozwoju m&#322;odych talent&oacute;w.</p>
+    <section class="scroll-section section-coaches"
+             data-enter="50" data-leave="62" data-animation="rotate-in">
+      <div class="coaches-layout">
+        <div class="section-inner">
+          <span class="section-label">004 / Kadra</span>
+          <h2 class="section-heading">Trenuj<br>z najlepszymi</h2>
+          <p class="section-body">Nasz zesp&oacute;&#322; trenerski to byli zawodnicy ekstraklasy, trenerzy kadry narodowej i specjali&#347;ci od przygotowania fizycznego. Ka&#380;dy z nich wnosi unikalne do&#347;wiadczenie i pasj&#281; do rozwoju m&#322;odych talent&oacute;w.</p>
+        </div>
+        <div class="coaches-photos">
+          <div class="coach-card">
+            <img src="tren/NLBC_03.png" alt="Trener NLBC" class="coach-img">
+          </div>
+          <div class="coach-card">
+            <img src="tren/NLBC_04.png" alt="Trener NLBC" class="coach-img">
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 5: CTA -->
+    <!-- Section 5: Video -->
+    <section class="scroll-section section-video"
+             data-enter="65" data-leave="80" data-animation="scale-up">
+      <div class="video-frame">
+        <div class="video-container" id="videoContainer">
+          <video id="promoVideo" preload="metadata" playsinline>
+            <source src="dodzdj/POZIOM NLBC by Boblewski.mp4" type="video/mp4">
+          </video>
+          <div class="video-overlay" id="videoOverlay">
+            <button class="video-play-btn" id="videoPlayBtn" aria-label="Odtw&oacute;rz wideo">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="31" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+                <path d="M26 20L46 32L26 44V20Z" fill="currentColor"/>
+              </svg>
+            </button>
+            <span class="video-label">Obejrzyj film</span>
+          </div>
+        </div>
+        <p class="video-caption">Obejrzyj nas w akcji</p>
+      </div>
+    </section>
+
+    <!-- Section 6: CTA -->
     <section class="scroll-section section-content section-cta"
-             data-enter="80" data-leave="100" data-animation="scale-up"
+             data-enter="85" data-leave="100" data-animation="scale-up"
              data-persist="true" id="cta">
       <div class="section-inner cta-inner">
-        <span class="section-label">005 / Do&#322;&#261;cz</span>
+        <span class="section-label">006 / Do&#322;&#261;cz</span>
         <h2 class="section-heading cta-heading">Gotowy na<br>kolejny poziom?</h2>
         <p class="section-body">Do&#322;&#261;cz do grona zawodnik&oacute;w, kt&oacute;rzy wybrali Next Level. Zapisz si&#281; na najbli&#380;szy camp.</p>
         <a href="signup.html" class="cta-button">Zapisz si&#281; na camp</a>

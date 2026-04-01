@@ -234,43 +234,179 @@
       border: none;
     }
 
-    /* Success state */
-    .signup-success {
-      display: none;
-      text-align: center;
+    /* Form cards */
+    .signup-forms {
+      width: 100%;
+      display: flex;
       flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .form-card {
+      display: flex;
       align-items: center;
+      gap: 1rem;
+      padding: 1.1em 1.3em;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .form-card:hover {
+      border-color: var(--brand-primary);
+      transform: translateY(-2px);
+    }
+
+    .form-card:focus-visible {
+      outline: 2px solid var(--brand-primary-light);
+      outline-offset: 3px;
+    }
+
+    .form-card:active {
+      transform: translateY(0);
+    }
+
+    .form-card-icon {
+      color: var(--brand-primary);
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    .form-card-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      flex: 1;
+    }
+
+    .form-card-arrow {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .form-card:hover .form-card-arrow {
+      color: var(--brand-primary);
+      transform: translateX(4px);
+    }
+
+    /* Calendar */
+    .calendar-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .calendar-section-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      text-align: center;
+      color: var(--text-primary);
+    }
+
+    .calendars-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 1rem;
     }
 
-    .signup-success.visible {
+    .calendar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+
+    .calendar-month {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-align: center;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      text-align: center;
+    }
+
+    .calendar-day-header {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.3em 0;
+    }
+
+    .calendar-day {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      padding: 0.4em 0.2em;
+      border-radius: 3px;
+    }
+
+    .calendar-day.empty {
+      visibility: hidden;
+    }
+
+    .calendar-day.camp-szczecin {
+      background: rgba(232, 150, 30, 0.25);
+      color: var(--brand-primary-light);
+      font-weight: 600;
+    }
+
+    .calendar-day.camp-wloclawek {
+      background: rgba(196, 122, 18, 0.25);
+      color: var(--brand-primary);
+      font-weight: 600;
+    }
+
+    .calendar-day.camp-form3 {
+      background: rgba(245, 183, 49, 0.2);
+      color: var(--brand-primary-light);
+      font-weight: 600;
+    }
+
+    .calendar-legend {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.25rem;
     }
 
-    .signup-form.hidden {
-      display: none;
-    }
-
-    .success-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--brand-primary);
+    .legend-item {
       display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .success-title {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      letter-spacing: 0.02em;
-    }
-
-    .success-text {
-      font-size: 0.9rem;
+      gap: 0.4em;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
       color: var(--text-secondary);
-      max-width: 320px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    .legend-dot.szczecin {
+      background: rgba(232, 150, 30, 0.4);
+    }
+
+    .legend-dot.wloclawek {
+      background: rgba(196, 122, 18, 0.4);
     }
 
     /* Responsive */
@@ -281,6 +417,10 @@
 
       .signup-logo {
         width: 140px;
+      }
+
+      .calendars-wrap {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -301,79 +441,188 @@
       <p class="signup-subtitle">Wype&#322;nij formularz, a my skontaktujemy si&#281; z Tob&#261;.</p>
     </div>
 
-    <form class="signup-form" id="signupForm" novalidate>
-      <div class="form-group">
-        <label class="form-label" for="name">Imi&#281; i nazwisko</label>
-        <input class="form-input" type="text" id="name" name="name" placeholder="Jan Kowalski" required>
-      </div>
+    <!-- Calendar -->
+    <div class="calendar-section">
+      <span class="calendar-section-title">Terminy camp&oacute;w 2026</span>
+      <div class="calendars-wrap">
 
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label" for="age">Wiek</label>
-          <input class="form-input" type="number" id="age" name="age" placeholder="14" min="6" max="99" required>
+        <!-- May 2026 -->
+        <div class="calendar">
+          <div class="calendar-month">Maj 2026</div>
+          <div class="calendar-grid">
+            <span class="calendar-day-header">Pn</span>
+            <span class="calendar-day-header">Wt</span>
+            <span class="calendar-day-header">&#346;r</span>
+            <span class="calendar-day-header">Cz</span>
+            <span class="calendar-day-header">Pt</span>
+            <span class="calendar-day-header">Sb</span>
+            <span class="calendar-day-header">Nd</span>
+            <!-- May 1 = Friday -->
+            <span class="calendar-day empty"></span>
+            <span class="calendar-day empty"></span>
+            <span class="calendar-day empty"></span>
+            <span class="calendar-day empty"></span>
+            <span class="calendar-day">1</span>
+            <span class="calendar-day">2</span>
+            <span class="calendar-day">3</span>
+            <span class="calendar-day">4</span>
+            <span class="calendar-day">5</span>
+            <span class="calendar-day">6</span>
+            <span class="calendar-day">7</span>
+            <span class="calendar-day">8</span>
+            <span class="calendar-day camp-wloclawek">9</span>
+            <span class="calendar-day camp-wloclawek">10</span>
+            <span class="calendar-day">11</span>
+            <span class="calendar-day">12</span>
+            <span class="calendar-day">13</span>
+            <span class="calendar-day">14</span>
+            <span class="calendar-day">15</span>
+            <span class="calendar-day">16</span>
+            <span class="calendar-day">17</span>
+            <span class="calendar-day">18</span>
+            <span class="calendar-day">19</span>
+            <span class="calendar-day">20</span>
+            <span class="calendar-day">21</span>
+            <span class="calendar-day">22</span>
+            <span class="calendar-day">23</span>
+            <span class="calendar-day">24</span>
+            <span class="calendar-day">25</span>
+            <span class="calendar-day">26</span>
+            <span class="calendar-day">27</span>
+            <span class="calendar-day">28</span>
+            <span class="calendar-day">29</span>
+            <span class="calendar-day">30</span>
+            <span class="calendar-day">31</span>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="phone">Telefon</label>
-          <input class="form-input" type="tel" id="phone" name="phone" placeholder="+48 500 000 000" required>
+
+        <!-- June 2026 -->
+        <div class="calendar">
+          <div class="calendar-month">Czerwiec 2026</div>
+          <div class="calendar-grid">
+            <span class="calendar-day-header">Pn</span>
+            <span class="calendar-day-header">Wt</span>
+            <span class="calendar-day-header">&#346;r</span>
+            <span class="calendar-day-header">Cz</span>
+            <span class="calendar-day-header">Pt</span>
+            <span class="calendar-day-header">Sb</span>
+            <span class="calendar-day-header">Nd</span>
+            <!-- June 1 = Monday -->
+            <span class="calendar-day">1</span>
+            <span class="calendar-day">2</span>
+            <span class="calendar-day">3</span>
+            <span class="calendar-day">4</span>
+            <span class="calendar-day">5</span>
+            <span class="calendar-day">6</span>
+            <span class="calendar-day">7</span>
+            <span class="calendar-day">8</span>
+            <span class="calendar-day">9</span>
+            <span class="calendar-day">10</span>
+            <span class="calendar-day">11</span>
+            <span class="calendar-day">12</span>
+            <span class="calendar-day">13</span>
+            <span class="calendar-day">14</span>
+            <span class="calendar-day">15</span>
+            <span class="calendar-day">16</span>
+            <span class="calendar-day">17</span>
+            <span class="calendar-day">18</span>
+            <span class="calendar-day">19</span>
+            <span class="calendar-day">20</span>
+            <span class="calendar-day">21</span>
+            <span class="calendar-day">22</span>
+            <span class="calendar-day">23</span>
+            <span class="calendar-day">24</span>
+            <span class="calendar-day">25</span>
+            <span class="calendar-day">26</span>
+            <span class="calendar-day">27</span>
+            <span class="calendar-day camp-szczecin">28</span>
+            <span class="calendar-day camp-szczecin">29</span>
+            <span class="calendar-day camp-szczecin">30</span>
+          </div>
         </div>
+
+        <!-- July 2026 -->
+        <div class="calendar">
+          <div class="calendar-month">Lipiec 2026</div>
+          <div class="calendar-grid">
+            <span class="calendar-day-header">Pn</span>
+            <span class="calendar-day-header">Wt</span>
+            <span class="calendar-day-header">&#346;r</span>
+            <span class="calendar-day-header">Cz</span>
+            <span class="calendar-day-header">Pt</span>
+            <span class="calendar-day-header">Sb</span>
+            <span class="calendar-day-header">Nd</span>
+            <!-- July 1 = Wednesday -->
+            <span class="calendar-day empty"></span>
+            <span class="calendar-day empty"></span>
+            <span class="calendar-day camp-szczecin">1</span>
+            <span class="calendar-day camp-szczecin">2</span>
+            <span class="calendar-day camp-szczecin">3</span>
+            <span class="calendar-day camp-szczecin">4</span>
+            <span class="calendar-day camp-wloclawek">5</span>
+            <span class="calendar-day camp-wloclawek">6</span>
+            <span class="calendar-day camp-wloclawek">7</span>
+            <span class="calendar-day camp-wloclawek">8</span>
+            <span class="calendar-day camp-wloclawek">9</span>
+            <span class="calendar-day camp-wloclawek">10</span>
+            <span class="calendar-day camp-wloclawek">11</span>
+            <span class="calendar-day">12</span>
+            <span class="calendar-day">13</span>
+            <span class="calendar-day">14</span>
+            <span class="calendar-day">15</span>
+            <span class="calendar-day">16</span>
+            <span class="calendar-day">17</span>
+            <span class="calendar-day">18</span>
+            <span class="calendar-day">19</span>
+            <span class="calendar-day">20</span>
+            <span class="calendar-day">21</span>
+            <span class="calendar-day">22</span>
+            <span class="calendar-day">23</span>
+            <span class="calendar-day">24</span>
+            <span class="calendar-day">25</span>
+            <span class="calendar-day">26</span>
+            <span class="calendar-day">27</span>
+            <span class="calendar-day">28</span>
+            <span class="calendar-day">29</span>
+            <span class="calendar-day">30</span>
+            <span class="calendar-day">31</span>
+          </div>
+        </div>
+
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="email">E-mail</label>
-        <input class="form-input" type="email" id="email" name="email" placeholder="jan@example.com" required>
+      <div class="calendar-legend">
+        <span class="legend-item"><span class="legend-dot szczecin"></span>Szczecin 28.06 &ndash; 04.07</span>
+        <span class="legend-item"><span class="legend-dot wloclawek"></span>W&#322;oc&#322;awek 05 &ndash; 11.07 / 9 &ndash; 10.05</span>
       </div>
+    </div>
 
-      <div class="form-group">
-        <label class="form-label" for="camp">Wybierz camp</label>
-        <select class="form-select" id="camp" name="camp" required>
-          <option value="" disabled selected>Wybierz termin...</option>
-          <option value="camp-summer-1">Camp letni I &mdash; Lipiec 2026</option>
-          <option value="camp-summer-2">Camp letni II &mdash; Sierpie&#324; 2026</option>
-          <option value="camp-autumn">Camp jesienny &mdash; Pa&#378;dziernik 2026</option>
-          <option value="camp-winter">Camp zimowy &mdash; Stycze&#324; 2027</option>
-        </select>
-      </div>
-
-      <button type="submit" class="signup-submit">Wy&#347;lij zg&#322;oszenie</button>
-    </form>
-
-    <div class="signup-success" id="signupSuccess">
-      <div class="success-icon">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-      </div>
-      <h2 class="success-title">Dzi&#281;kujemy!</h2>
-      <p class="success-text">Twoje zg&#322;oszenie zosta&#322;o wys&#322;ane. Skontaktujemy si&#281; z Tob&#261; wkr&#243;tce.</p>
-      <a href="index.html" class="signup-back" style="margin-top: 0.5rem;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        Wr&#243;&#263; na stron&#281; g&#322;&#243;wn&#261;
+    <div class="signup-forms">
+      <a href="https://nextlevelbasketballcamp.sportbm.com/register-forms/3789/" target="_blank" rel="noopener" class="form-card">
+        <span class="form-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <span class="form-card-label">W&#322;oc&#322;awek &mdash; 9 - 10.05.2026</span>
+        <span class="form-card-arrow">&rarr;</span>
+      </a>
+      <a href="https://nextlevelbasketballcamp.sportbm.com/register-forms/3703/" target="_blank" rel="noopener" class="form-card">
+        <span class="form-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <span class="form-card-label">Szczecin &mdash; 28.06 - 04.07.2026</span>
+        <span class="form-card-arrow">&rarr;</span>
+      </a>
+      <a href="https://nextlevelbasketballcamp.sportbm.com/register-forms/3756/" target="_blank" rel="noopener" class="form-card">
+        <span class="form-card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </span>
+        <span class="form-card-label">W&#322;oc&#322;awek &mdash; 05 - 11.07.2026</span>
+        <span class="form-card-arrow">&rarr;</span>
       </a>
     </div>
 
   </div>
 
-  <script>
-    document.getElementById('signupForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const form = this;
-      const inputs = form.querySelectorAll('.form-input, .form-select');
-      let valid = true;
-
-      inputs.forEach(function(input) {
-        if (!input.value.trim()) {
-          valid = false;
-          input.style.borderColor = '#c0392b';
-        } else {
-          input.style.borderColor = '';
-        }
-      });
-
-      if (!valid) return;
-
-      form.classList.add('hidden');
-      document.getElementById('signupSuccess').classList.add('visible');
-    });
-  </script>
 
 </body>
 </html>
